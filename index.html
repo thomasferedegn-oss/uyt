@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 Regional Model Examination - Mathematics</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&family=Noto+Sans+Ethiopic:wght=300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+        }
+        .correct-pulse {
+            animation: pulse-green 1s infinite;
+        }
+        @keyframes pulse-green {
+            0%, 100% { border-color: rgb(34, 197, 94); box-shadow: 0 0 0 0px rgba(34, 197, 94, 0.4); }
+            50% { border-color: rgb(22, 163, 74); box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.2); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+
+    <!-- TOP HEADER BAR -->
+    <header class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 text-white shadow-xl sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-white/10 rounded-xl">
+                    <i data-lucide="graduation-cap" class="w-8 h-8 text-amber-400"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight">ADDIS ABABA EDUCATION BUREAU</h1>
+                    <p class="text-xs text-indigo-200 uppercase tracking-widest font-semibold">Grade 8 Mathematics Model Exam (Code: 01)</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <!-- Golden Voice Narrator Indicator -->
+                <button id="narrator-toggle" onclick="toggleNarratorMute()" class="flex items-center gap-2 px-3 py-1.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 rounded-full text-amber-300 text-sm transition-all duration-300">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span id="narrator-ping" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                    </span>
+                    <i data-lucide="volume-2" class="w-4 h-4" id="narrator-icon"></i>
+                    <span class="font-medium" id="narrator-status">British Narrator: ON</span>
+                </button>
+                
+                <!-- Fixed Timer styled exactly per request -->
+                <div id="timer" class="bg-slate-950/60 border border-red-500/30 rounded-lg px-3 py-1.5 shadow-inner">
+                    <span style="text-align: right; font-weight: bold; color: #e74c3c; padding: 10px;">Time: 60m</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN INTERACTIVE HUB -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+
+        <!-- STEP 1: STUDENT REGISTRATION -->
+        <section id="screen-auth" class="w-full max-w-xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-100 p-8 transition-all duration-500 transform hover:scale-[1.01]">
+            <div class="text-center mb-8">
+                <div class="inline-flex p-4 bg-indigo-50 text-indigo-600 rounded-2xl mb-4">
+                    <i data-lucide="shield-check" class="w-12 h-12"></i>
+                </div>
+                <h2 class="text-2xl font-black text-slate-800">Student Verification Hub</h2>
+                <p class="text-sm text-slate-500 mt-2">Please enter your details to unlock and access the regional exam.</p>
+            </div>
+
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Full Name / ሙሉ ስም</label>
+                    <div class="relative">
+                        <i data-lucide="user" class="absolute left-3.5 top-3.5 text-slate-400 w-5 h-5"></i>
+                        <input id="student-name" type="text" placeholder="e.g. Abebe Kebede" class="w-full pl-11 pr-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-0 transition-all font-semibold outline-none text-slate-800 bg-slate-50 hover:bg-white" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Student ID Number / የተማሪ መታወቂያ ቁጥር</label>
+                    <div class="relative">
+                        <i data-lucide="id-card" class="absolute left-3.5 top-3.5 text-slate-400 w-5 h-5"></i>
+                        <input id="student-id" type="text" placeholder="e.g. AAU/8/12345" class="w-full pl-11 pr-4 py-3.5 border-2 border-slate-200 rounded-xl focus:border-indigo-500 focus:ring-0 transition-all font-mono font-bold tracking-wider outline-none text-slate-800 bg-slate-50 hover:bg-white" required>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button onclick="startExamination()" class="w-full py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-lg rounded-2xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-3">
+                        <span>Begin Examination / ፈተናውን ጀምር</span>
+                        <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t border-slate-100 pt-6 flex justify-around text-xs text-slate-400 font-medium">
+                <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-emerald-500"></i> 1 Hour Limit</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="list-ordered" class="w-4 h-4 text-indigo-500"></i> 40 Multiple-Choice Questions</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-amber-500"></i> Certificate Active</span>
+            </div>
+        </section>
+
+        <!-- STEP 2: ACTIVE EXAM INTERFACE -->
+        <section id="screen-quiz" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
+            
+            <!-- LEFT HAND: QUESTION WORKSPACE (8 COLS) -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- PROGRESS HEADER -->
+                <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div id="active-num-badge" class="w-12 h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center font-black text-xl">1</div>
+                        <div>
+                            <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Active Workspace</span>
+                            <h3 class="font-extrabold text-slate-800 text-sm sm:text-base" id="active-question-tracker">Question 1 of 40</h3>
+                        </div>
+                    </div>
+                    <!-- ProgressBar -->
+                    <div class="w-full sm:w-48 bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress" class="bg-gradient-to-r from-emerald-500 to-indigo-600 h-full transition-all duration-300" style="width: 2.5%;"></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="speakActiveQuestion()" class="p-2.5 bg-amber-100 hover:bg-amber-200 text-amber-800 rounded-lg transition-all" title="Listen to question">
+                            <i data-lucide="megaphone" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUESTION CARD -->
+                <div class="bg-white rounded-3xl border border-slate-200/60 shadow-xl p-6 sm:p-8 relative overflow-hidden">
+                    
+                    <!-- Question Display -->
+                    <div class="mb-6">
+                        <p id="question-text" class="text-lg sm:text-xl font-bold leading-relaxed text-slate-800 whitespace-pre-line"></p>
+                    </div>
+
+                    <!-- Custom Interactive SVG Graphs/Charts -->
+                    <div id="custom-illustration-container" class="hidden mb-6 p-4 bg-slate-50 border border-slate-100 rounded-2xl flex justify-center items-center">
+                        <!-- Dynamic content injected here (SVG diagram) -->
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div class="space-y-3" id="options-grid">
+                        <!-- Options injected dynamically -->
+                    </div>
+
+                    <!-- Instant Feedback Explanations Box -->
+                    <div id="explanation-box" class="hidden mt-6 p-5 sm:p-6 bg-indigo-50/70 border border-indigo-100/60 rounded-2xl space-y-4 animate-fadeIn">
+                        <div class="flex items-center gap-2 text-indigo-800 font-extrabold text-sm sm:text-base">
+                            <i data-lucide="help-circle" class="w-5 h-5 text-amber-500 animate-bounce"></i>
+                            <span>Detailed Bilingual Explanation / ዝርዝር ማብራሪያ</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm leading-relaxed">
+                            <div class="bg-white/80 p-4 rounded-xl border border-indigo-50">
+                                <span class="block font-bold text-indigo-900 border-b border-indigo-50 pb-1 mb-2">🇬🇧 English Explanation</span>
+                                <p id="exp-en" class="text-slate-600 font-medium"></p>
+                            </div>
+                            <div class="bg-white/80 p-4 rounded-xl border border-indigo-50">
+                                <span class="block font-bold text-emerald-900 border-b border-indigo-50 pb-1 mb-2">🇪🇹 Amharic Explanation</span>
+                                <p id="exp-am" class="text-slate-600 font-semibold"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- NAVIGATION BUTTONS -->
+                <div class="flex items-center justify-between gap-4">
+                    <button onclick="navigatePrevious()" id="btn-back" class="flex items-center gap-2 px-6 py-3.5 bg-white border border-slate-200 hover:border-slate-300 rounded-2xl text-slate-600 hover:text-slate-800 font-bold transition-all shadow-sm">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        <span>Back</span>
+                    </button>
+                    
+                    <button onclick="navigateNext()" id="btn-skip" class="flex items-center gap-2 px-6 py-3.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-2xl font-bold transition-all border border-indigo-100">
+                        <span>Skip / Next</span>
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <button onclick="showFinalReview()" id="btn-end-quiz" class="hidden items-center gap-2 px-6 py-3.5 bg-red-600 hover:bg-red-700 text-white rounded-2xl font-bold transition-all shadow-md">
+                        <span>Submit Final Paper</span>
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- RIGHT HAND: NAVIGATION MATRIX PANEL (4 COLS) -->
+            <div class="lg:col-span-4 space-y-6">
+                
+                <!-- STUDENT INFO CARD -->
+                <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm space-y-3">
+                    <span class="text-xs text-indigo-500 font-extrabold uppercase tracking-widest block">Active Examinee</span>
+                    <div>
+                        <h4 id="panel-student-name" class="font-bold text-slate-800 text-lg leading-tight">Abebe Kebede</h4>
+                        <p id="panel-student-id" class="text-xs text-slate-400 font-mono font-semibold mt-1">AAU/8/12345</p>
+                    </div>
+                </div>
+
+                <!-- GRID PALETTE -->
+                <div class="bg-white rounded-2xl border border-slate-100 p-5 shadow-sm space-y-4">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-400 uppercase font-bold tracking-wider">Question Matrix</span>
+                        <span id="matrix-answered-count" class="text-xs bg-slate-100 px-2 py-1 rounded-md font-semibold text-indigo-600">0/40 Answered</span>
+                    </div>
+
+                    <!-- Grid Map -->
+                    <div class="grid grid-cols-5 gap-2" id="question-matrix-grid">
+                        <!-- Injected JS Buttons -->
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-[11px] font-bold text-slate-400">
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-emerald-500"></span> Answered</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded bg-slate-200"></span> Unanswered</span>
+                        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded border border-indigo-600"></span> Current Active</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STEP 3: SUBMISSION PORTAL & DASHBOARD -->
+        <section id="screen-dashboard" class="hidden w-full max-w-4xl mx-auto space-y-8 animate-fadeIn">
+            
+            <!-- RESULTS CARD -->
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-2xl overflow-hidden">
+                <!-- Top banner -->
+                <div class="bg-gradient-to-r from-blue-900 to-indigo-950 p-8 text-white text-center relative">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-10" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80');"></div>
+                    <div class="relative z-10 space-y-3">
+                        <span class="text-xs text-amber-400 font-extrabold tracking-widest uppercase">Official Assessment Certification</span>
+                        <h2 class="text-3xl font-black">Regional Examination Performance Report</h2>
+                        <p class="text-sm text-indigo-200">Addis Ababa Education Bureau Regional Grade 8 Assessment</p>
+                    </div>
+                </div>
+
+                <!-- Dashboard Stats and Score Rings -->
+                <div class="p-8 space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <!-- Core Score ring -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 flex flex-col justify-center items-center text-center">
+                            <span class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-3">Overall Performance</span>
+                            <div class="relative flex items-center justify-center w-36 h-36">
+                                <svg class="w-full h-full transform -rotate-90">
+                                    <circle cx="72" cy="72" r="64" stroke="#f1f5f9" stroke-width="12" fill="transparent" />
+                                    <circle id="score-ring-progress" cx="72" cy="72" r="64" stroke="#4f46e5" stroke-width="12" fill="transparent" stroke-dasharray="402.12" stroke-dashoffset="402.12" stroke-linecap="round" class="transition-all duration-1000 ease-out" />
+                                </svg>
+                                <div class="absolute flex flex-col items-center">
+                                    <span id="txt-score-percentage" class="text-3xl font-black text-slate-800">0%</span>
+                                    <span id="txt-score-fraction" class="text-xs text-slate-400 font-bold mt-1">0 / 40 Score</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Examinee profile details -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 flex flex-col justify-center">
+                            <span class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-4 block">Student Ledger details</span>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Student Name:</span>
+                                    <span id="lbl-stud-name" class="font-bold text-slate-800"></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Student ID:</span>
+                                    <span id="lbl-stud-id" class="font-mono font-bold text-slate-800"></span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Assessment Status:</span>
+                                    <span id="lbl-stud-status" class="px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">Pass</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Submission Date:</span>
+                                    <span id="lbl-stud-date" class="font-bold text-slate-800"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instructional Guidance -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-2xl p-6 flex flex-col justify-center">
+                            <span class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-3">Academic Feedback / ግብረመልስ</span>
+                            <p id="narrator-instructional-feedback" class="text-xs text-slate-600 leading-relaxed font-semibold">Please wait as we parse your data...</p>
+                        </div>
+                    </div>
+
+                    <!-- DISPATCH SCORES TO EMAIL (CRITICAL REQUEST) -->
+                    <div class="border-2 border-dashed border-indigo-100 bg-indigo-50/40 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-indigo-100 text-indigo-600 rounded-xl">
+                                <i data-lucide="mail-check" class="w-8 h-8"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-indigo-950 text-base">Direct Grade Submission System</h3>
+                                <p class="text-xs text-indigo-700 font-medium">Instantly dispatch your certified exam results directly to: <span class="font-bold underline text-indigo-900">mesayferedegn2@gmail.com</span></p>
+                            </div>
+                        </div>
+                        <button onclick="dispatchScoreViaEmail()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 whitespace-nowrap">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Send Score / ውጤት ላክ</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DETAIL REPORT LOG BY QUESTIONS -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 shadow-md space-y-4">
+                <h3 class="text-lg font-black text-slate-800 flex items-center gap-2">
+                    <i data-lucide="file-text" class="text-indigo-600 w-5 h-5"></i>
+                    <span>Question-by-Question Diagnostics / ሙሉ ውጤት ትንተና</span>
+                </h3>
+                <div class="space-y-3 max-h-[400px] overflow-y-auto pr-2" id="results-diagnostic-flow">
+                    <!-- JS populated result lines -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 text-center py-6 text-xs font-semibold px-4 mt-12">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>© 2026 Addis Ababa Education Bureau. All rights reserved.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-all">Support Portal</a>
+                <a href="#" class="hover:text-white transition-all">Regional Syllabus Info</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LOGIC INTEGRATION SCRIPT -->
+    <script>
+        // GLOBAL STATE MANAGEMENT
+        const studentInfo = { name: '', id: '' };
+        let currentQuestionIdx = 0;
+        const answers = Array(40).fill(null); // stores user selections
+        let timerSeconds = 60 * 60; // 60 minutes
+        let timerInterval = null;
+        let narratorMuted = false;
+
+        // QUESTIONS COMPREHENSIVE REGISTRY (40 PROBLEMS EXTRACTED, VALIDATED, AND CLEANED FROM LaTeX)
+        const questionsDB = [
+            {
+                id: 1,
+                question: "Let set A = {x | x is a prime number less than 12} and set B = {x | x is an odd number less than 12}. What is the total cardinality of the power set of A ∩ B?\n\nስብስብ A = {x | x ከ 12 የሚያንስ ዋና ቁጥር ነው} እና ስብስብ B = {x | x ከ 12 የሚያንስ ጎዶሎ ቁጥር ነው} ቢሆኑ፣ የ A ∩ B የሃይል ስብስብ (power set) አጠቃላይ የዕቃዎች ብዛት (cardinality) ስንት ነው?",
+                options: ["A. 4", "B. 8", "C. 16", "D. 32"],
+                correct: 2, // Choice C
+                expEn: "The prime numbers less than 12 are A = {2, 3, 5, 7, 11}. The odd numbers less than 12 are B = {1, 3, 5, 7, 9, 11}. The intersection A ∩ B yields the common elements: {3, 5, 7, 11}, which has a cardinality of 4. The cardinality of its power set is calculated as 2⁴ = 16.",
+                expAm: "ከ 12 የሚያንሱ ዋና ቁጥሮች A = {2, 3, 5, 7, 11} ናቸው። ከ 12 የሚያንሱ ጎዶሎ ቁጥሮች ደግሞ B = {1, 3, 5, 7, 9, 11} ናቸው። የጋራ አባላቶቻቸው (A ∩ B) = {3, 5, 7, 11} ሲሆን አጠቃላይ 4 አባላት አሏቸው። የዚህ ስብስብ የሃይል ስብስብ (power set) አባላት ብዛት በፎርሙላ 2⁴ = 16 ይሆናል።"
+            },
+            {
+                id: 2,
+                question: "In a class of 40 Grade 8 students in Addis Ababa, 24 students like English, 18 like Mathematics, and 6 like both subjects. How many students do NOT like either subject?\n\nበአዲስ አበባ በአንድ ክፍል ውስጥ ባሉ 40 የክፍል 8 ተማሪዎች መካከል 24 ተማሪዎች እንግሊዘኛ ይወዳሉ፣ 18 ተማሪዎች ሂሳብ ይወዳሉ፣ እንዲሁም 6 ተማሪዎች ሁለቱንም ትምህርቶች ይወዳሉ። ሁለቱንም ትምህርቶች የማይወዱ ተማሪዎች ብዛት ስንት ነው?",
+                options: ["A. 2", "B. 4", "C. 6", "D. 8"],
+                correct: 1, // Choice B
+                expEn: "Using the set union formula: n(E ∪ M) = n(E) + n(M) - n(E ∩ M) = 24 + 18 - 6 = 36. Thus, 36 students like at least one of the subjects. The number of students who do not like either is 40 - 36 = 4.",
+                expAm: "የዩኒየን ፎርሙላን በመጠቀም፡ n(E ∪ M) = n(E) + n(M) - n(E ∩ M) = 24 + 18 - 6 = 36 ይሆናል። ስለዚህ 36 ተማሪዎች ቢያንስ አንዱን ትምህርት ይወዳሉ። ሁለቱንም የማይወዱት ተማሪዎች ብዛት ከጠቅላላው ሲቀነስ፡ 40 - 36 = 4 ተማሪዎች ይሆናል።"
+            },
+            {
+                id: 3,
+                question: "Which one of the following symbolic statements completely and correctly represents the structural hierarchy of number sets?\n\nከሚከተሉት ምሳሌያዊ መግለጫዎች ውስጥ የቁጥር ስብስቦችን መዋቅራዊ ቅደም ተከተል ሙሉ በሙሉ እና በትክክል የሚገልጸው የትኛው ነው?",
+                options: [
+                    "A. W ⊆ N ⊆ Z ⊆ Q",
+                    "B. N ⊆ W ⊆ Z ⊆ Q",
+                    "C. Z ⊆ W ⊆ N ⊆ Q",
+                    "D. N ⊆ Z ⊆ W ⊆ Q"
+                ],
+                correct: 1, // Choice B
+                expEn: "Natural numbers (N) are a proper subset of Whole numbers (W), which are a proper subset of Integers (Z), which in turn are a proper subset of Rational numbers (Q). Hence, N ⊆ W ⊆ Z ⊆ Q.",
+                expAm: "የተፈጥሮ ቁጥሮች (N) የሙሉ ቁጥሮች (W) ንዑስ ስብስብ ናቸው፣ ሙሉ ቁጥሮች ደግሞ የሙሉ ኢንቲጀሮች (Z) ንዑስ ስብስብ ናቸው፣ ኢንቲጀሮች ደግሞ የረሽናል ቁጥሮች (Q) ንዑስ ስብስብ ናቸው። ስለዚህ ትክክለኛው ቅደም ተከተል N ⊆ W ⊆ Z ⊆ Q ነው።"
+            },
+            {
+                id: 4,
+                question: "Which of the following numbers belongs to the set of integers (Z) but does NOT belong to the set of whole numbers (W)?\n\nከሚከተሉት ቁጥሮች ውስጥ የኢንቲጀር (Z) ስብስብ አባል የሆነው ግን የሙሉ ቁጥሮች (W) ስብስብ አባል ያልሆነው የትኛው ነው?",
+                options: ["A. 0", "B. 16", "C. -25", "D. 3/4"],
+                correct: 2, // Choice C
+                expEn: "Integers (Z) include positive whole numbers, zero, and negative whole numbers. Whole numbers (W) consist only of non-negative integers {0, 1, 2, ...}. Therefore, the negative value -25 is an integer but not a whole number.",
+                expAm: "ሙሉ ኢንቲጀሮች (Z) ተደማሪ ቁጥሮችን፣ ዜሮን እና ተቀናሽ ቁጥሮችን ያካትታሉ። ሙሉ ቁጥሮች (W) ግን የሚጀምሩት ከዜሮ እና አዎንታዊ ቁጥሮች {0, 1, 2, ...} ብቻ ነው። ስለዚህ ተቀናሽ ቁጥር የሆነው -25 ኢንቲጀር ነው ነገር ግን ሙሉ ቁጥር አይደለም።"
+            },
+            {
+                id: 5,
+                question: "Which statement regarding numbers is always mathematically TRUE?\n\nስለ ቁጥሮች ከተጻፉት መግለጫዎች ውስጥ ሁል ጊዜ ትክክለኛ የሂሳብ እውነት የሆነው የትኛው ነው?",
+                options: [
+                    "A. Every rational number is an integer.",
+                    "B. Every natural number is a rational number.",
+                    "C. Every rational number is a whole number.",
+                    "D. Every integer is a natural number."
+                ],
+                correct: 1, // Choice B
+                expEn: "Since any natural number n can be written as n/1, it always qualifies as a rational number. Therefore, every natural number is a rational number.",
+                expAm: "ማንኛውም የተፈጥሮ ቁጥር n በ n/1 መልክ መጻፍ ስለሚችል፣ ሁል ጊዜ ረሽናል ቁጥር መሆን ይችላል። ስለዚህ ሁሉም የተፈጥሮ ቁጥሮች ረሽናል ቁጥሮች ናቸው የሚለው ሁልጊዜ እውነት ነው።"
+            },
+            {
+                id: 6,
+                question: "Consider the set S = {-4, 0, 2.5, 9, -1/2}. How many elements within set S belong to the set of rational numbers (Q)?\n\nስብስብ S = {-4, 0, 2.5, 9, -1/2} ን ተመልከት። ከስብስብ S ውስጥ ስንት አባላት የረሽናል ቁጥሮች (Q) ስብስብ አባል ናቸው?",
+                options: ["A. 3", "B. 4", "C. 5", "D. 2"],
+                correct: 2, // Choice C
+                expEn: "All elements of set S can be written as fraction a/b where a, b are integers. -4 = -4/1, 0 = 0/1, 2.5 = 5/2, 9 = 9/1, and -1/2 is already in fraction form. Thus, all 5 elements are rational numbers.",
+                expAm: "በስብስብ S ውስጥ ያሉ ሁሉም አባላት በ a/b መልክ መጻፍ ይችላሉ (-4 = -4/1፣ 0 = 0/1፣ 2.5 = 5/2፣ 9 = 9/1፣ እና -1/2)። ስለዚህ አምስቱም (5) ረሽናል ቁጥሮች ናቸው።"
+            },
+            {
+                id: 7,
+                question: "What is the fundamental property that distinguishes a rational number from an irrational number?\n\nረሽናል ቁጥርን ከኢረሽናል ቁጥር የሚለየው መሰረታዊ የቁጥር ባህሪ የትኛው ነው?",
+                options: [
+                    "A. It can be expressed as a/b where a, b ∈ Z and b ≠ 0.",
+                    "B. It always possesses non-repeating infinite decimal expansions.",
+                    "C. It is always a prime number.",
+                    "D. It cannot be represented on a real number line."
+                ],
+                correct: 0, // Choice A
+                expEn: "By mathematical definition, a rational number is any number that can be expressed in the form a/b where a and b are integers, and b is not equal to zero.",
+                expAm: "በሂሳብ ትርጓሜ መሰረት፣ ማንኛውም ረሽናል ቁጥር በ a/b መልክ መጻፍ የሚችል ነው፤ እዚህ ላይ a እና b ኢንቲጀሮች ሲሆኑ b ከዜሮ የተለየ መሆን አለበት።"
+            },
+            {
+                id: 8,
+                question: "If 15% (rate) of a certain number (base) is equal to 45 (percentage), find the exact value of the base.\n\nየአንድ ቁጥር 15% (መጠን) ከ 45 ጋር እኩል ከሆነ፣ የዋናውን ቁጥር (ቤዝ) ትክክለኛ ዋጋ ፈልግ።",
+                options: ["A. 200", "B. 300", "C. 450", "D. 600"],
+                correct: 1, // Choice B
+                expEn: "Using the formula: Percentage = Rate * Base. Here, 45 = 0.15 * Base. Solving for Base gives Base = 45 / 0.15 = 300.",
+                expAm: "ፎርሙላውን በመጠቀም፡ ፐርሰንት = ሬት * ቤዝ። 45 = 0.15 * ቤዝ። ስለዚህ ቤዝ = 45 / 0.15 = 300 ይሆናል።"
+            },
+            {
+                id: 9,
+                question: "Out of 250 farmers in an Addis Ababa sub-city, exactly 80 grow teff. What percent of the cooperative farmers grow teff?\n\nበአንድ የአዲስ አበባ ክፍለ ከተማ ውስጥ ካሉ 250 ገበሬዎች መካከል በትክክል 80ዎቹ ጤፍ ያመርታሉ። የጤፍ አምራች ገበሬዎች መቶኛ (ፐርሰንት) ስንት ነው?",
+                options: ["A. 24%", "B. 32%", "C. 36%", "D. 40%"],
+                correct: 1, // Choice B
+                expEn: "The percentage is calculated by dividing the part by the whole and multiplying by 100: (80 / 250) * 100 = 0.32 * 100 = 32%.",
+                expAm: "ጤፍ የሚያመርቱ ገበሬዎችን ፐርሰንት ለማግኘት የጤፍ አምራቾችን ቁጥር ለጠቅላላው በማካፈል በ100 ማባዛት ነው፡ (80 / 250) * 100 = 32% ይሆናል።"
+            },
+            {
+                id: 10,
+                question: "The retail price of a grade 8 school uniform increased from 800 Birr to 1,000 Birr. Find the exact percentage increase.\n\nየአንድ የክፍል 8 ትምህርት ቤት ዩኒፎርም ዋጋ ከ 800 ብር ወደ 1,000 ብር አድጓል። ዋጋው ያደገበትን ትክክለኛ መቶኛ (ፐርሰንት) ፈልግ።",
+                options: ["A. 20%", "B. 25%", "C. 30%", "D. 35%"],
+                correct: 1, // Choice B
+                expEn: "The absolute increase is 1,000 - 800 = 200 Birr. The percentage increase is calculated relative to the original price: (200 / 800) * 100 = 25%.",
+                expAm: "የዋጋው ጭማሪ 1,000 - 800 = 200 ብር ነው። የዋጋ ጭማሪ ፐርሰንት የሚሰላው ከመጀመሪያው ዋጋ አንጻር ስለሆነ፡ (200 / 800) * 100 = 25% ይሆናል።"
+            },
+            {
+                id: 11,
+                question: "If a coordinate point P(x, y) is located completely inside Quadrant III (Q3), which condition must be valid?\n\nአንድ የካርቴዢያን መጋጠሚያ ነጥብ P(x, y) ሙሉ በሙሉ በኳድራንት III (Q3) ውስጥ ከተገኘ፣ የትኛው ሁኔታ እውነት መሆን አለበት?",
+                options: [
+                    "A. x > 0 and y > 0",
+                    "B. x < 0 and y < 0",
+                    "C. x > 0 and y < 0",
+                    "D. x < 0 and y > 0"
+                ],
+                correct: 1, // Choice B
+                expEn: "In Quadrant III of the Cartesian coordinate system, both x-coordinates (horizontal) and y-coordinates (vertical) are negative. Thus, x < 0 and y < 0.",
+                expAm: "በካርቴዢያን መጋጠሚያ ስርዓት በኳድራንት III (Quadrant III) ውስጥ የ x እሴትም ሆነ የ y እሴት ሁለቱም ተቀናሽ (negative) ናቸው። ስለዚህ x < 0 እና y < 0 መሆን አለበት።"
+            },
+            {
+                id: 12,
+                question: "Two passenger vehicles leave the central station simultaneously. Vehicle A travels North at 60 km/h, while Vehicle B travels South at 50 km/h. After how many hours will they be exactly 330 km apart?\n\nሁለት ተሽከርካሪዎች ከአንድ ማዕከላዊ ጣቢያ በተመሳሳይ ሰዓት ተነሱ። ተሽከርካሪ A ወደ ሰሜን በሰዓት 60 ኪሎሜትር ፍጥነት፣ ተሽከርካሪ B ደግሞ ወደ ደቡብ በሰዓት 50 ኪሎሜትር ፍጥነት ይጓዛሉ። ከስንት ሰዓታት በኋላ በመካከላቸው ያለው ርቀት በትክክል 330 ኪሎሜትር ይሆናል?",
+                options: ["A. 2 hours", "B. 3 hours", "C. 4 hours", "D. 5 hours"],
+                correct: 1, // Choice B
+                expEn: "Since they travel in opposite directions, their relative speed of separation is the sum of their individual speeds: 60 km/h + 50 km/h = 110 km/h. Time = Distance / Relative Speed = 330 km / 110 km/h = 3 hours.",
+                expAm: "ተሽከርካሪዎቹ ወደ ተቃራኒ አቅጣጫዎች ስለሚጓዙ፣ በመካከላቸው ያለው የመራራቅ ፍጥነት የሁለቱ ድምር ይሆናል፡ 60 + 50 = 110 ኪ.ሜ/ሰ። የሚፈጀው ጊዜ = ርቀት / ፍጥነት = 330 / 110 = 3 ሰዓት።"
+            },
+            {
+                id: 13,
+                question: "Which structural property is NOT universally true for every geometric parallelogram figure?\n\nከሚከተሉት ባህሪያት ውስጥ ለሁሉም ፓራሌሎግራም (parallelogram) ቅርጾች ሁልጊዜ እውነት ያልሆነው የትኛው ነው?",
+                options: [
+                    "A. Opposite sides are equal in length.",
+                    "B. The intersecting diagonals are always perpendicular.",
+                    "C. Opposite angles are congruent.",
+                    "D. Diagonals bisect each other."
+                ],
+                correct: 1, // Choice B
+                expEn: "While opposite sides and angles of a parallelogram are equal, and the diagonals bisect each other, the diagonals are only perpendicular in specific parallelograms (rhombuses and squares). This is not true for all general parallelograms.",
+                expAm: "በማንኛውም ፓራሌሎግራም ውስጥ ተቃራኒ ጎኖች እና ተቃራኒ ማዕዘኖች እኩል ናቸው፣ ዲያጎናሎችም እርስ በእርስ እኩል ይከፈላሉ። ነገር ግን ዲያጎናሎች ቀጥ አቋራጭ (perpendicular) የሚሆኑት በሮምበስ እና በስኩዌር ውስጥ ብቻ ስለሆነ፣ ለሁሉም ፓራሌሎግራም ሁልጊዜ እውነት አይደለም።"
+            },
+            {
+                id: 14,
+                question: "A regular hexagon has a total perimeter parameter measuring 54 cm. Find the explicit measure of each side length.\n\nአንድ መደበኛ ባለ ስዕስት ጎን (hexagon) ጠቅላላ ዙሪያው (perimeter) 54 ሴ.ሜ ቢሆን፣ የእያንዳንዱ ጎን ርዝመት ስንት ይሆናል?",
+                options: ["A. 6 cm", "B. 9 cm", "C. 12 cm", "D. 8 cm"],
+                correct: 1, // Choice B
+                expEn: "A regular hexagon consists of 6 equal sides. Given a perimeter of 54 cm, the length of each side is Perimeter / 6 = 54 / 6 = 9 cm.",
+                expAm: "መደበኛ ባለ ስድስት ጎን (hexagon) 6 እኩል ጎኖች አሉት። ጠቅላላ ዙሪያው 54 ሴ.ሜ ከሆነ፣ የአንድ ጎን ርዝመት = ዙሪያ / 6 = 54 / 6 = 9 ሴ.ሜ ይሆናል።"
+            },
+            {
+                id: 15,
+                question: "Which technical term defines a continuous straight-line segment intersecting two discrete points on a circle while passing directly through its center?\n\nበአንድ ክበብ (circle) ላይ ያሉ ሁለት ነጥቦችን የሚያገናኝ እና በክበቡ መሃል (center) ላይ በቀጥታ የሚያልፍ ቀጥተኛ መስመር ምን ይባላል?",
+                options: ["A. Radius", "B. Diameter", "C. Chord", "D. Secant"],
+                correct: 1, // Choice B
+                expEn: "By geometric definition, a diameter is a straight-line segment passing through the center of a circle and connecting two points on its boundary.",
+                expAm: "በጂኦሜትሪ ትርጓሜ መሰረት፣ ዲያሜትር (diameter) ማለት በክበቡ መሃል አልፎ በክበቡ ዙሪያ ያሉ ማናቸውንም ሁለት ነጥቦች የሚያገናኝ ቀጥተኛ መስመር ማለት ነው።"
+            },
+            {
+                id: 16,
+                question: "A regular trapezoid possesses parallel geometric bases measuring 12 cm and 18 cm respectively. Given a vertical height profile of 8 cm, find its exact surface area.\n\nአንድ ትራፔዞይድ እርስ በእርስ ትይዩ የሆኑ 12 ሴ.ሜ እና 18 ሴ.ሜ የሆኑ መሰረቶች (bases) አሉት። የቁመት ቁመቱ (height) 8 ሴ.ሜ ቢሆን፣ ጠቅላላ ስፋቱ (area) ስንት ይሆናል?",
+                options: ["A. 120 cm²", "B. 144 cm²", "C. 240 cm²", "D. 108 cm²"],
+                correct: 0, // Choice A
+                expEn: "The formula for the area of a trapezoid is A = 0.5 * (a + b) * h. Plugging in the values: A = 0.5 * (12 + 18) * 8 = 0.5 * 30 * 8 = 15 * 8 = 120 cm².",
+                expAm: "የትራፔዞይድ ስፋት ፎርሙላ፡ A = 0.5 * (a + b) * h ነው። እሴቶቹን ስናስገባ፡ A = 0.5 * (12 + 18) * 8 = 0.5 * 30 * 8 = 120 ሴ.ሜ² ይሆናል።"
+            },
+            {
+                id: 17,
+                question: "If triangle ΔABC ≅ ΔDEF corresponds exactly such that A ↔ D, B ↔ E, C ↔ F, which statement is required to be true?\n\nሁለት ሶስት ማዕዘኖች ΔABC ≅ ΔDEF ተገጣጣሚ (congruent) ቢሆኑ እና ተዛማጅነታቸው A ↔ D, B ↔ E, C ↔ F ቢሆን፣ ከሚከተሉት መግለጫዎች ውስጥ የግድ እውነት መሆን ያለበት የትኛው ነው?",
+                options: ["A. AB = DE", "B. BC = DF", "C. AC = EF", "D. ∠A = ∠E"],
+                correct: 0, // Choice A
+                expEn: "For congruent triangles, corresponding sides and angles are equal. Since A ↔ D and B ↔ E, the side AB corresponds to the side DE, meaning AB = DE.",
+                expAm: "ተገጣጣሚ ሶስት ማዕዘኖች ውስጥ ተዛማጅ ጎኖች እና ማዕዘኖች እኩል ናቸው። በደብዳቤዎች ተዛማጅነት A ከ D ጋር፣ B ከ E ጋር ስለሚገናኙ፣ ጎን AB ከጎን DE ጋር እኩል ይሆናል።"
+            },
+            {
+                id: 18,
+                question: "Two triangles are similar. The individual side measures of the smaller scale triangle are 4 cm, 6 cm, and 8 cm. If the longest corresponding bound of the larger similar triangle scales to 24 cm, find the length of its shortest side.\n\nሁለት ሶስት ማዕዘኖች ተመሳሳይ (similar) ናቸው። የአነስተኛው ሶስት ማዕዘን ጎኖች 4 ሴ.ሜ፣ 6 ሴ.ሜ እና 8 ሴ.ሜ ናቸው። የትልቁ ሶስት ማዕዘን ረጅሙ ጎን 24 ሴ.ሜ ቢሆን፣ የትልቁ ሶስት ማዕዘን አጭሩ ጎን ርዝመት ስንት ይሆናል?",
+                options: ["A. 8 cm", "B. 12 cm", "C. 16 cm", "D. 18 cm"],
+                correct: 1, // Choice B
+                expEn: "The ratio of the longest sides is Scale Factor (k) = 24 / 8 = 3. Therefore, the shortest side of the larger triangle is its corresponding shortest side from the smaller triangle multiplied by the scale factor: 4 * 3 = 12 cm.",
+                expAm: "የትልቁ እና የአነስተኛው ሶስት ማዕዘን የረጅም ጎኖች ጥምርታ (scale factor) k = 24 / 8 = 3 ነው። ስለዚህ የትልቁ አጭሩ ጎን የአነስተኛውን አጭር ጎን በ 3 በማባዛት ይገኛል፡ 4 * 3 = 12 ሴ.ሜ።"
+            },
+            {
+                id: 19,
+                question: "An array contains the following collected statistical metrics: 12, 15, 15, 18, 20, 22, 25. Select the pair that correctly identifies the Median and Range respectively.\n\nየተሰበሰቡት ቁጥሮች፡ 12፣ 15፣ 15፣ 18፣ 20፣ 22፣ 25 ናቸው። ከእነዚህ ቁጥሮች ውስጥ ሜዲያን (median) እና ሬንጅ (range) በትክክል የሚያሳየው ጥንድ የትኛው ነው?",
+                options: [
+                    "A. Median = 18; Range = 13",
+                    "B. Median = 15; Range = 13",
+                    "C. Median = 18; Range = 15",
+                    "D. Median = 15; Range = 15"
+                ],
+                correct: 0, // Choice A
+                expEn: "The data is already in ascending order. The median (middle value) is 18. The range is the difference between the maximum and minimum values: 25 - 12 = 13. Thus, Median = 18 and Range = 13.",
+                expAm: "ቁጥሮቹ በቅደም ተከተል ተቀምጠዋል። መካከለኛው ቁጥር (median) 18 ነው። ሬንጅ (range) ደግሞ የትልቁ እና የትንሹ ቁጥር ልዩነት ነው፡ 25 - 12 = 13። ስለዚህ Median = 18 እና Range = 13 ይሆናል።"
+            },
+            {
+                id: 20,
+                question: "Evaluate and simplify the real expression involving absolute values: |-12| - |-5 + 2|.\n\nየሚከተለውን የአብሰሉቱ ቫልዩ (absolute value) ሂሳባዊ መግለጫ አስላ፡ |-12| - |-5 + 2|።",
+                options: ["A. 15", "B. 9", "C. -9", "D. -15"],
+                correct: 1, // Choice B
+                expEn: "|-12| evaluates to 12. |-5 + 2| is |-3|, which evaluates to 3. The expression becomes 12 - 3 = 9.",
+                expAm: "|-12| እሴቱ 12 ይሆናል። |-5 + 2| ማለት |-3| ሲሆን እሴቱ 3 ይሆናል። ስለዚህ ሙሉ ስሌቱ 12 - 3 = 9 ይሆናል።"
+            },
+            {
+                id: 21,
+                question: "Which sequence of rational values is completely and correctly organized in a strict ascending order?\n\nከሚከተሉት የረሽናል ቁጥሮች ቅደም ተከተሎች ውስጥ ከትንሽ ወደ ትልቅ (ascending order) በትክክል የተደረደረው የትኛው ነው?",
+                options: [
+                    "A. -3/4, -1/2, 1/4, 2/3",
+                    "B. -1/2, -3/4, 1/4, 2/3",
+                    "C. -3/4, -1/2, 2/3, 1/4",
+                    "D. -1/2, -3/4, 2/3, 1/4"
+                ],
+                correct: 0, // Choice A
+                expEn: "Converting fractions to decimals: -3/4 = -0.75; -1/2 = -0.50; 1/4 = 0.25; 2/3 ≈ 0.67. Ordering from least to greatest gives -0.75, -0.50, 0.25, 0.67, which corresponds to option A.",
+                expAm: "ቁጥሮቹን ወደ ዴሲማል ስንቀይር፡ -3/4 = -0.75፣ -1/2 = -0.50፣ 1/4 = 0.25፣ 2/3 ≈ 0.67 ይሆናሉ። ከትንሽ ወደ ትልቅ በትክክል የተደረደረው፡ -3/4, -1/2, 1/4, 2/3 ነው።"
+            },
+            {
+                id: 22,
+                question: "Find the simplified difference when evaluating the rational term: (3/5) - (-2/3).\n\nየሚከተለውን የረሽናል ቁጥር ስሌት አስላ፡ (3/5) - (-2/3)።",
+                options: ["A. 1/15", "B. 19/15", "C. -1/15", "D. -19/15"],
+                correct: 1, // Choice B
+                expEn: "Subtracting a negative number is equivalent to addition: (3/5) + (2/3). Finding a common denominator (15) gives (9/15) + (10/15) = 19/15.",
+                expAm: "ተቀናሽ እና ተቀናሽ ሲገናኙ መደመር ይሆናል፡ (3/5) + (2/3)። የጋራ ማካፈያ 15 በመውሰድ፡ (9/15) + (10/15) = 19/15 ይሆናል።"
+            },
+            {
+                id: 23,
+                question: "Aster allocated 2/5 of her monthly allowance toward textbooks and 1/3 directly to school lunch. If she holds a remaining surplus of 160 Birr, what was her original initial allowance?\n\nአስቴር ከወርሃዊ አበሏ ውስጥ 2/5ኛውን ለመጽሐፍት፣ 1/3ኛውን ደግሞ ለትምህርት ቤት ምሳ ተጠቀመች። የቀራት የተረፈ ገንዘብ 160 ብር ቢሆን፣ መጀመሪያ የነበራት አጠቃላይ ወርሃዊ አበል ስንት ነበረ?",
+                options: ["A. 480 Birr", "B. 600 Birr", "C. 720 Birr", "D. 800 Birr"],
+                correct: 1, // Choice B
+                expEn: "Total fraction spent is (2/5) + (1/3) = (6/15) + (5/15) = 11/15. The remaining fraction is 1 - 11/15 = 4/15. If (4/15) * Allowance = 160 Birr, then Allowance = (160 * 15) / 4 = 600 Birr.",
+                expAm: "የተጠቀመችበት ጠቅላላ ክፍል፡ (2/5) + (1/3) = 11/15 ነው። የቀራት ክፍል፡ 1 - 11/15 = 4/15 ነው። ይህ (4/15) ክፍል ከ 160 ብር ጋር እኩል ከሆነ፣ ጠቅላላ አበሏ፡ (160 * 15) / 4 = 600 ብር ይሆናል።"
+            },
+            {
+                id: 24,
+                question: "According to arithmetic table extracts, if 14² = 196, what is the value of the matching decimal expression (1.4)²?\n\nበሂሳብ ስሌት መሰረት 14² = 196 ከሆነ፣ የዚህን ተዛማጅ የዴሲማል ቁጥር ስኩዌር (1.4)² ዋጋ ፈልግ።",
+                options: ["A. 1.96", "B. 19.6", "C. 196", "D. 0.196"],
+                correct: 0, // Choice A
+                expEn: "(1.4)² = (14/10)² = 196/100 = 1.96. Since there is one decimal place in the base, there will be two decimal places in its square.",
+                expAm: "(1.4)² ማለት 1.4 * 1.4 ሲሆን፣ 14² = 196 ስለሆነ በዴሲማል ህግ መሰረት ከነጥብ በኋላ ሁለት ቁጥሮች ሊኖሩት ይገባል፣ ስለዚህ መልሱ 1.96 ይሆናል።"
+            },
+            {
+                id: 25,
+                question: "Between which two consecutive integers does the absolute location of √54 reside on a real number line?\n\nበሪል ቁጥር መስመር ላይ የ √54 ዋጋ በየትኞቹ ሁለት ተከታታይ ሙሉ ቁጥሮች (integers) መካከል ይገኛል?",
+                options: ["A. 6 and 7", "B. 7 and 8", "C. 8 and 9", "D. 5 and 6"],
+                correct: 1, // Choice B
+                expEn: "Since 49 < 54 < 64, taking square roots gives √49 < √54 < √64, which simplifies to 7 < √54 < 8. Thus, √54 resides between 7 and 8.",
+                expAm: "ፍጹም ስኩዌር ቁጥሮችን ስንመለከት 49 < 54 < 64 ነው። ስለዚህ ስኩዌር ሩት ስንወስድ √49 < √54 < √64 ወይም 7 < √54 < 8 ይሆናል። ስለዚህ በ 7 እና 8 መካከል ይገኛል።"
+            },
+            {
+                id: 26,
+                question: "A fluid container matching a perfect cube has edge measurements of 0.5 meters. Calculate the interior volumetric holding capacity of this container.\n\nአንድ ፍጹም ኩብ (cube) የሆነ ፈሳሽ መያዣ የእያንዳንዱ ጎን ርዝመቱ 0.5 ሜትር ቢሆን፣ የዚህ መያዣ ውስጣዊ ይዘት (volume) ስንት የሜትር ኩብ ይሆናል?",
+                options: ["A. 0.25 m³", "B. 0.125 m³", "C. 0.5 m³", "D. 0.0625 m³"],
+                correct: 1, // Choice B
+                expEn: "The volume of a cube is V = s³ where s is the side length. V = (0.5)³ = 0.5 * 0.5 * 0.5 = 0.125 m³.",
+                expAm: "የኩብ ይዘት ፎርሙላ፡ V = s³ (የጎን ርዝመት ስኩዌር ኩብ) ነው። ስለዚህ V = (0.5)³ = 0.5 * 0.5 * 0.5 = 0.125 ሜ³ ይሆናል።"
+            },
+            {
+                id: 27,
+                question: "Determine the complete integer solution set matching the linear inequality: -3x + 7 ≤ -2\n\nየሚከተለውን ሊኒያር ኢንኳሊቲ (linear inequality) ሊፈታ የሚችል የሙሉ ቁጥር ስብስብ ፈልግ፡ -3x + 7 ≤ -2",
+                options: ["A. {x | x ≤ 3}", "B. {x | x ≥ 3}", "C. {x | x < 3}", "D. {x | x > 3}"],
+                correct: 1, // Choice B
+                expEn: "-3x + 7 ≤ -2 => -3x ≤ -9. Dividing both sides by -3 reverses the inequality sign, giving x ≥ 3.",
+                expAm: "-3x + 7 ≤ -2 => -3x ≤ -9 ይሆናል። በ -3 በሁለቱም በኩል ስናካፍል የኢንኳሊቲው ምልክት አቅጣጫውን ይቀይራል፣ ስለዚህ መልሱ x ≥ 3 ይሆናል።"
+            },
+            {
+                id: 28,
+                question: "When a target number is scaled by 4 and then increased by 15, the resulting value matches exactly the difference when subtracting that original target number from 35. Identify the number.\n\nአንድ ቁጥር በ 4 ተባዝቶ 15 ሲደመርበት የሚገኘው መልስ፣ ያው ቁጥር ከ 35 ላይ ሲቀነስ ከሚገኘው ልዩነት ጋር እኩል ነው። ቁጥሩን ፈልግ።",
+                options: ["A. 4", "B. 5", "C. 6", "D. 7"],
+                correct: 0, // Choice A
+                expEn: "Let the number be x. The statement translates to the linear equation: 4x + 15 = 35 - x. Adding x to both sides gives 5x + 15 = 35. Subtracting 15 yields 5x = 20, which simplifies to x = 4.",
+                expAm: "ቁጥሩ x ቢሆን፤ እኩልዮሹ፡ 4x + 15 = 35 - x ይሆናል። x ወደ ግራ ሲመጣ መደመር ይሆናል፡ 5x + 15 = 35። 15 ወደ ቀኝ ሲሄድ ይቀነሳል፡ 5x = 20። ስለዚህ x = 4 ይሆናል።"
+            },
+            {
+                id: 29,
+                question: "Which explicit condition is mathematically sufficient to prove that two separate multi-sided polygons are similar?\n\nሁለት የተለያዩ ባለ ብዙ ጎን (polygon) ቅርጾች ተመሳሳይ (similar) መሆናቸውን ለማረጋገጥ በቂ የሆነው የትኛው የሂሳብ ሁኔታ ነው?",
+                options: [
+                    "A. All corresponding internal angles are congruent, and all corresponding lateral sides are proportional.",
+                    "B. They share identical total edge boundaries.",
+                    "C. Both polygons must have the exact same total surface area.",
+                    "D. One of the polygons must be a regular hexagon."
+                ],
+                correct: 0, // Choice A
+                expEn: "Two polygons are similar if and only if their corresponding angles are congruent (equal) and their corresponding sides are in the same ratio (proportional).",
+                expAm: "ሁለት ፖሊጎኖች ተመሳሳይ የሚባሉት ሁሉም ተዛማጅ ማዕዘኖቻቸው እኩል ሲሆኑ እና ተዛማጅ ጎኖቻቸው ተመጣጣኝ (proportional) ሲሆኑ ብቻ ነው።"
+            },
+            {
+                id: 30,
+                question: "The dimensional linear scale factor mapping two similar land parcels satisfies k = 3/4. If the area of the smaller lot is 90 m², what is the area measurement of the larger lot?\n\nሁለት ተመሳሳይ ቦታዎችን የሚያገናኘው የቦታ ልኬት (scale factor) k = 3/4 ነው። ትንሹ ቦታ 90 ሜ² ቢሆን፣ የትልቁ ቦታ ስፋት ስንት ሜትር ካሬ ይሆናል?",
+                options: ["A. 120 m²", "B. 160 m²", "C. 180 m²", "D. 200 m²"],
+                correct: 1, // Choice B
+                expEn: "The ratio of areas of similar figures is the square of the linear scale factor: Area Ratio = k² = (3/4)² = 9/16. Thus, Area_small / Area_large = 9/16 => 90 / Area_large = 9/16 => Area_large = (90 * 16) / 9 = 160 m².",
+                expAm: "ከተመሳሳይ ቅርጾች ስፋት አንጻር ጥምርታቸው የሊኒያር ስኬል ፋክተሩ ስኩዌር ነው፡ (3/4)² = 9/16። ስለዚህ 90 / የትልቁ ቦታ = 9/16。 የትልቁ ቦታ ስፋት = (90 * 16) / 9 = 160 ሜ² ይሆናል።"
+            },
+            {
+                id: 31,
+                question: "Inside a right triangle ΔABC, an interior altitude leg CD is dropped perpendicular to the primary hypotenuse base AB. If AD = 4 cm and DB = 9 cm, find the measurement of leg CD.\n\nበቀኝ ማዕዘን ሶስት ማዕዘን ΔABC ውስጥ፣ አንድ የቁመት መስመር CD ወደ ሃይፖቴነስ (hypotenuse) AB ቀጥ ብሎ ወርዷል። AD = 4 ሴ.ሜ እና DB = 9 ሴ.ሜ ቢሆኑ፣ የ CD ርዝመት ስንት ይሆናል?",
+                options: ["A. 6 cm", "B. 6.5 cm", "C. 13 cm", "D. 5 cm"],
+                correct: 0, // Choice A
+                expEn: "By the Geometric Mean Theorem (Altitude Rule) for right triangles, CD² = AD * DB. Therefore, CD² = 4 * 9 = 36, which means CD = √36 = 6 cm.",
+                expAm: "በቀኝ ማዕዘን ሶስት ማዕዘን ህግ (Geometric Mean Theorem) መሰረት፣ CD² = AD * DB ነው። ስለዚህ CD² = 4 * 9 = 36 ሲሆን፣ CD = √36 = 6 ሴ.ሜ ይሆናል።"
+            },
+            {
+                id: 32,
+                question: "Calculate the complete geometric sum of all interior angles contained within a convex regular 8-sided octagon.\n\nአንድ መደበኛ ባለ ስምንት ጎን (octagon) ውስጥ ያሉ ሁሉንም የውስጥ ማዕዘኖች ድምር አስላ።",
+                options: ["A. 720°", "B. 1080°", "C. 1440°", "D. 900°"],
+                correct: 1, // Choice B
+                expEn: "The formula for the sum of interior angles of an n-sided polygon is (n - 2) * 180°. For an octagon (n = 8): (8 - 2) * 180° = 6 * 180° = 1080°.",
+                expAm: "የባለ n-ጎን የውስጥ ማዕዘናት ድምር ፎርሙላ፡ (n - 2) * 180° ነው። ለባለ ስምንት ጎን (n=8)፡ (8 - 2) * 180° = 6 * 180° = 1080° ይሆናል።"
+            },
+            {
+                id: 33,
+                question: "A primary central angle tracking a circle slice measures exactly 84°. What is the corresponding angular degree measure of its isolated intercepted outer arc?\n\nየአንድ ክበብ መሃል ማዕዘን (central angle) ልኬት 84° ቢሆን፣ ይህ ማዕዘን የሚይዘው የተዛማጅ ቅስት (intercepted outer arc) ዲግሪ ልኬት ስንት ይሆናል?",
+                options: ["A. 42°", "B. 84°", "C. 168°", "D. 96°"],
+                correct: 1, // Choice B
+                expEn: "The measure of a central angle is always equal to the measure of its intercepted arc. Therefore, the measure of the arc is also 84°.",
+                expAm: "የመሃል ማዕዘን (central angle) ልኬት ሁልጊዜ ከሚይዘው ቅስት (arc) ልኬት ጋር እኩል ነው። ስለዚህ የቅስቱ ልኬትም 84° ይሆናል።"
+            },
+            {
+                id: 34,
+                question: "An inscribed perimeter angle and a central center angle intercept the exact same arc. Given that the central angle measures 110°, determine the measure of the inscribed angle.\n\nአንድ ክበብ ላይ ያለ የመጋጠሚያ ማዕዘን (inscribed angle) እና መሃል ማዕዘን (central angle) አንድ አይነት ቅስት ይጋራሉ። መሃል ማዕዘኑ 110° ቢሆን፣ የመጋጠሚያ ማዕዘኑ ስንት ዲግሪ ይሆናል?",
+                options: ["A. 55°", "B. 110°", "C. 220°", "D. 70°"],
+                correct: 0, // Choice A
+                expEn: "The measure of an inscribed angle is half the measure of the central angle that intercepts the same arc: Inscribed Angle = Central Angle / 2 = 110° / 2 = 55°.",
+                expAm: "ተመሳሳይ ቅስት የሚጋሩ የመጋጠሚያ ማዕዘን ልኬት ሁልጊዜ የመሃል ማዕዘኑ ግማሽ ነው፡ የመጋጠሚያ ማዕዘን = 110° / 2 = 55° ይሆናል።"
+            },
+            {
+                id: 35,
+                question: "If a continuous inscribed angle along the boundary of a circle measures 45°, what is the mathematical measure of the arc section it intercepts?\n\nበአንድ ክበብ ዙሪያ ላይ ያለ የመጋጠሚያ ማዕዘን (inscribed angle) 45° ቢሆን፣ የሚይዘው ቅስት (arc section) ልኬት ስንት ዲግሪ ይሆናል?",
+                options: ["A. 45°", "B. 90°", "C. 180°", "D. 60°"],
+                correct: 1, // Choice B
+                expEn: "The measure of an intercepted arc is twice the measure of its inscribed angle: Arc Measure = 2 * Inscribed Angle = 2 * 45° = 90°.",
+                expAm: "የቅስት ልኬት የመጋጠሚያ ማዕዘኑ እጥፍ ነው፡ የቅስት ልኬት = 2 * 45° = 90° ይሆናል።"
+            },
+            {
+                id: 36,
+                question: "According to Euler's topological theorem, which equation matches the permanent relationship connecting faces (F), vertices (V), and edges (E)?\n\nበኦይለር ቴዎረም (Euler's theorem) መሰረት፣ የአንድን ባለ ሶስት አቅጣጫ ቅርጽ ገጾች (F)፣ ጫፎች (V) እና ጠርዞች (E) የሚያገናኘው ቀመር የትኛው ነው?",
+                options: ["A. F + V = E + 2", "B. F + E = V + 2", "C. V + E = F + 2", "D. F + V + E = 2"],
+                correct: 0, // Choice A
+                expEn: "Euler's formula states that for any convex polyhedron, the number of faces (F) plus the number of vertices (V) is equal to the number of edges (E) plus 2. F + V = E + 2.",
+                expAm: "የኦይለር ፎርሙላ በማንኛውም ባለ ሶስት አቅጣጫ ቅርጽ (polyhedron) ላይ የገጾች (F) እና የጫፎች (V) ድምር ከጠርዞች (E) ሲደመር 2 ጋር እኩል መሆኑን ይገልጻል፡ F + V = E + 2።"
+            },
+            {
+                id: 37,
+                question: "A right solid cylinder has a base radius measuring 3 cm and a vertical height matching 7 cm (π ≈ 22/7). Calculate its interior volume.\n\nአንድ ሲሊንደር የመሰረት ራዲየስ 3 ሴ.ሜ እና ቁመቱ 7 ሴ.ሜ ቢሆን (π ≈ 22/7)፣ ውስጣዊ ይዘቱ (volume) ስንት ሴንቲሜትር ኩብ ይሆናል?",
+                options: ["A. 66 cm³", "B. 198 cm³", "C. 132 cm³", "D. 297 cm³"],
+                correct: 1, // Choice B
+                expEn: "The volume of a cylinder is V = π * r² * h. Using the given values: V = (22/7) * 3² * 7 = (22/7) * 9 * 7 = 22 * 9 = 198 cm³.",
+                expAm: "የሲሊንደር ይዘት ፎርሙላ፡ V = π * r² * h ነው። እሴቶቹን ስናስገባ፡ V = (22/7) * 3² * 7 = 22 * 9 = 198 ሴ.ሜ³ ይሆናል።"
+            },
+            {
+                id: 38,
+                question: "A regular solid rectangular prism has side dimensions of 5 cm × 4 cm × 10 cm. What is its combined outer total surface area?\n\nአንድ ሬክታንግላር ፕሪዝም (rectangular prism) ጎኖቹ 5 ሴ.ሜ × 4 ሴ.ሜ × 10 ሴ.ሜ ቢሆኑ፣ ጠቅላላ የውጨኛው ገጽ ስፋት (total surface area) ስንት ሴንቲሜትር ካሬ ይሆናል?",
+                options: ["A. 110 cm²", "B. 220 cm²", "C. 200 cm²", "D. 440 cm²"],
+                correct: 1, // Choice B
+                expEn: "The total surface area of a rectangular prism is A = 2 * (lw + lh + wh). Plugging in the dimensions: A = 2 * (5*4 + 5*10 + 4*10) = 2 * (20 + 50 + 40) = 2 * 110 = 220 cm².",
+                expAm: "የሬክታንግላር ፕሪዝም ጠቅላላ የገጽ ስፋት ፎርሙላ፡ A = 2 * (lw + lh + wh) ነው። ልኬቶቹን ስናስገባ፡ A = 2 * (5*4 + 5*10 + 4*10) = 2 * 110 = 220 ሴ.ሜ² ይሆናል።"
+            },
+            {
+                id: 39,
+                question: "Examine the coordinate parameters illustrated inside Figure 1. Which option represents the linear equation modeling line L in its slope-intercept format?\n\nበስዕል 1 (Figure 1) ላይ ያለውን ግራፍ ተመልከት። መስመር L ን የሚወክለው ሊኒያር እኩልዮሽ በ slope-intercept ፎርማት የትኛው ነው?",
+                options: ["A. y = -4x + 2", "B. y = 2x - 4", "C. y = 4x - 2", "D. y = -2x + 4"],
+                correct: 1, // Choice B
+                illustration: 'figure1', // triggers custom SVG plot
+                expEn: "The line passes through the points (2, 0) and (0, -4). The slope m is calculated as (0 - (-4)) / (2 - 0) = 4 / 2 = 2. The y-intercept b is -4. Writing this in slope-intercept form (y = mx + b) gives y = 2x - 4.",
+                expAm: "መስመሩ የሚያልፈው በነጥቦች (2, 0) እና (0, -4) ላይ ነው። የስሎፕ (slope) ዋጋ m = (0 - (-4)) / (2 - 0) = 4/2 = 2 ነው። የ y-ማቋረጫው (y-intercept) b = -4 ነው። ይህንን በ y = mx + b ፎርሙላ ስንጽፍ፡ y = 2x - 4 ይሆናል።"
+            },
+            {
+                id: 40,
+                question: "According to the sales data inside Figure 2, if an educational facility serves an aggregate volume of exactly 500 liters of fruit juice, how many liters are specifically Papaya Juice?\n\nበስዕል 2 (Figure 2) የሽያጭ መረጃ መሰረት፣ አንድ ትምህርት ቤት በአጠቃላይ 500 ሊትር የፍራፍሬ ጭማቂ ቢያቀርብ፣ በተለይ የፓፓያ ጭማቂ (Papaya Juice) ስንት ሊትር ይሆናል?",
+                options: ["A. 50 liters", "B. 100 liters", "C. 150 liters", "D. 200 liters"],
+                correct: 1, // Choice B
+                illustration: 'figure2', // triggers custom SVG pie chart
+                expEn: "According to Figure 2, Papaya Juice represents 20% of the total volume. Calculating 20% of 500 liters yields: 0.20 * 500 = 100 liters.",
+                expAm: "በስዕል 2 መሰረት የፓፓያ ጭማቂ ድርሻ 20% ነው። ከ 500 ሊትር ውስጥ 20% ስንፈልግ፡ 0.20 * 500 = 100 ሊትር ይሆናል።"
+            }
+        ];
+
+        // START EXAM FLOW
+        function startExamination() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const idInput = document.getElementById('student-id').value.trim();
+
+            if (!nameInput || !idInput) {
+                alert("Please fill out both Name and Student ID fields to start! / እባክዎን ለመጀመር ስም እና መታወቂያ ያስገቡ!");
+                return;
+            }
+
+            studentInfo.name = nameInput;
+            studentInfo.id = idInput;
+
+            // Update Panel Labels
+            document.getElementById('panel-student-name').innerText = studentInfo.name;
+            document.getElementById('panel-student-id').innerText = studentInfo.id;
+
+            // UI Screen Transitions
+            document.getElementById('screen-auth').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+
+            // Render Core Components
+            renderQuestionPalette();
+            loadQuestion(0);
+            startTimer();
+
+            // Initial Welcoming voice narration
+            speakText(`Welcome ${studentInfo.name}. Your Grade 8 Mathematics exam has officially begun. You have 60 minutes. Good luck.`);
+        }
+
+        // TIMER IMPLEMENTATION
+        function startTimer() {
+            const timerContainer = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitExam();
+                } else {
+                    timerSeconds--;
+                    const minutes = Math.floor(timerSeconds / 60);
+                    const seconds = timerSeconds % 60;
+                    const displaySec = seconds < 10 ? '0' + seconds : seconds;
+                    timerContainer.innerHTML = `<span style="text-align: right; font-weight: bold; color: #e74c3c; padding: 10px;">Time Remaining: ${minutes}m ${displaySec}s</span>`;
+                }
+            }, 1000);
+        }
+
+        // RENDER SIDEBAR PANEL NUMBERS
+        function renderQuestionPalette() {
+            const container = document.getElementById('question-matrix-grid');
+            container.innerHTML = '';
+            for (let i = 0; i < 40; i++) {
+                const btn = document.createElement('button');
+                btn.id = `matrix-btn-${i}`;
+                btn.innerText = i + 1;
+                btn.className = `p-3 font-bold text-sm rounded-xl border transition-all text-center flex items-center justify-center cursor-pointer 
+                    ${answers[i] !== null ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'}`;
+                btn.onclick = () => loadQuestion(i);
+                container.appendChild(btn);
+            }
+            updateAnsweredCount();
+        }
+
+        function updateAnsweredCount() {
+            const total = answers.filter(a => a !== null).length;
+            document.getElementById('matrix-answered-count').innerText = `${total}/40 Answered`;
+        }
+
+        // LOAD QUESTION SPECIFIC DATA
+        function loadQuestion(index) {
+            currentQuestionIdx = index;
+            const q = questionsDB[index];
+
+            // Update Trackers
+            document.getElementById('active-num-badge').innerText = q.id;
+            document.getElementById('active-question-tracker').innerText = `Question ${q.id} of 40`;
+            
+            // Progress percentage
+            const pct = ((index + 1) / 40) * 100;
+            document.getElementById('quiz-progress').style.width = `${pct}%`;
+
+            // Active Question text
+            document.getElementById('question-text').innerText = q.question;
+
+            // Clear & Setup Custom Illustrations (Figure 1 / Figure 2)
+            const illustContainer = document.getElementById('custom-illustration-container');
+            illustContainer.innerHTML = '';
+            if (q.illustration === 'figure1') {
+                illustContainer.classList.remove('hidden');
+                illustContainer.innerHTML = renderFigure1SVG();
+            } else if (q.illustration === 'figure2') {
+                illustContainer.classList.remove('hidden');
+                illustContainer.innerHTML = renderFigure2SVG();
+            } else {
+                illustContainer.classList.add('hidden');
+            }
+
+            // Render Options
+            const optionsGrid = document.getElementById('options-grid');
+            optionsGrid.innerHTML = '';
+
+            q.options.forEach((opt, oIdx) => {
+                const isSelected = answers[index] === oIdx;
+                const isCorrectOption = oIdx === q.correct;
+                
+                let optBtnClass = "w-full text-left p-4 rounded-2xl border-2 font-semibold text-sm sm:text-base flex items-center justify-between transition-all duration-200 cursor-pointer ";
+                let iconMarkup = '';
+
+                if (answers[index] !== null) {
+                    // Question was already answered (reveal correct/wrong instantly)
+                    if (isSelected && isCorrectOption) {
+                        optBtnClass += "bg-emerald-50 border-emerald-500 text-emerald-900 correct-pulse";
+                        iconMarkup = '<i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600"></i>';
+                    } else if (isSelected && !isCorrectOption) {
+                        optBtnClass += "bg-red-50 border-red-500 text-red-900";
+                        iconMarkup = '<i data-lucide="x-circle" class="w-6 h-6 text-red-600"></i>';
+                    } else if (isCorrectOption) {
+                        optBtnClass += "bg-emerald-50 border-emerald-500 text-emerald-900";
+                        iconMarkup = '<i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600"></i>';
+                    } else {
+                        optBtnClass += "bg-slate-50/50 border-slate-200 text-slate-400 opacity-60";
+                    }
+                } else {
+                    // Unanswered yet
+                    optBtnClass += "bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30 text-slate-700 active:bg-indigo-50";
+                }
+
+                const button = document.createElement('button');
+                button.className = optBtnClass;
+                button.innerHTML = `<span>${opt}</span> ${iconMarkup}`;
+                
+                // Only allow clicking if unanswered
+                if (answers[index] === null) {
+                    button.onclick = () => selectOption(oIdx);
+                }
+                optionsGrid.appendChild(button);
+            });
+
+            // Handle Explanations Box
+            const expBox = document.getElementById('explanation-box');
+            if (answers[index] !== null) {
+                document.getElementById('exp-en').innerText = q.expEn;
+                document.getElementById('exp-am').innerText = q.expAm;
+                expBox.classList.remove('hidden');
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Update Highlight on Side Matrix Grid
+            for (let i = 0; i < 40; i++) {
+                const cell = document.getElementById(`matrix-btn-${i}`);
+                if (cell) {
+                    cell.className = `p-3 font-bold text-sm rounded-xl border transition-all text-center flex items-center justify-center cursor-pointer 
+                        ${i === index ? 'border-2 border-indigo-600 ring-2 ring-indigo-100 z-10 scale-105' : ''} 
+                        ${answers[i] !== null ? 'bg-emerald-500 text-white border-emerald-600' : (i !== index ? 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300' : '')}`;
+                }
+            }
+
+            // Update bottom skip/next state
+            const btnSkip = document.getElementById('btn-skip');
+            if (index === 39) {
+                btnSkip.classList.add('hidden');
+                document.getElementById('btn-end-quiz').classList.remove('hidden');
+            } else {
+                btnSkip.classList.remove('hidden');
+                document.getElementById('btn-end-quiz').classList.add('hidden');
+            }
+
+            lucide.createIcons();
+            
+            // Auto narrate the question if narrator is active and first time visiting unanswered
+            if (!narratorMuted && answers[index] === null) {
+                speakActiveQuestion();
+            }
+        }
+
+        // OPTION INTERACTIVE SELECTION
+        function selectOption(optIndex) {
+            const currentQ = questionsDB[currentQuestionIdx];
+            answers[currentQuestionIdx] = optIndex;
+            
+            // Log interaction
+            renderQuestionPalette();
+            loadQuestion(currentQuestionIdx);
+
+            // Play voice feedback depending on correctness
+            const isCorrect = optIndex === currentQ.correct;
+            if (!narratorMuted) {
+                if (isCorrect) {
+                    speakText("That is correct!");
+                } else {
+                    speakText("Incorrect. Let me explain this to you.");
+                }
+            }
+        }
+
+        // NAVIGATION FLOW
+        function navigateNext() {
+            if (currentQuestionIdx < 39) {
+                loadQuestion(currentQuestionIdx + 1);
+            }
+        }
+
+        function navigatePrevious() {
+            if (currentQuestionIdx > 0) {
+                loadQuestion(currentQuestionIdx - 1);
+            }
+        }
+
+        // AUTOMATIC TIMEOUT FINALIZE
+        function autoSubmitExam() {
+            speakText("Attention! Your examination time has officially expired. Your paper is being compiled and graded automatically.");
+            showFinalReview();
+        }
+
+        // GENERATE HIGH QUALITY CUSTOM SVG FOR GRAPHING (Q39)
+        function renderFigure1SVG() {
+            return `
+            <svg viewBox="0 0 320 280" class="w-full max-w-sm h-auto bg-slate-950 rounded-2xl border border-slate-800 p-4 shadow-inner">
+                <!-- GRID LINES -->
+                <defs>
+                    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+                
+                <!-- AXES -->
+                <line x1="20" y1="140" x2="300" y2="140" stroke="#64748b" stroke-width="2" /> <!-- X AXIS -->
+                <line x1="160" y1="20" x2="160" y2="260" stroke="#64748b" stroke-width="2" /> <!-- Y AXIS -->
+                
+                <!-- DIRECTIONAL ARROWS -->
+                <polygon points="300,136 308,140 300,144" fill="#64748b" />
+                <polygon points="156,20 160,12 164,20" fill="#64748b" />
+
+                <!-- TICK MARKS AND LABELS -->
+                <!-- Origin -->
+                <text x="145" y="155" fill="#94a3b8" font-size="11" font-weight="bold">0</text>
+                
+                <!-- X ticks (Scale: 1 unit = 40px) -->
+                <!-- x = 2 is at 160 + (2 * 40) = 240 -->
+                <line x1="240" y1="135" x2="240" y2="145" stroke="#f8fafc" stroke-width="2" />
+                <text x="235" y="158" fill="#f8fafc" font-size="11" font-weight="black">2</text>
+                
+                <!-- Y ticks (Scale: 1 unit = 25px) -->
+                <!-- y = -4 is at 140 + (4 * 25) = 240 -->
+                <line x1="155" y1="240" x2="165" y2="240" stroke="#f8fafc" stroke-width="2" />
+                <text x="125" y="244" fill="#f8fafc" font-size="11" font-weight="black">-4</text>
+
+                <!-- CORRECTED GRAPH LINE L (PASSES PERFECTLY THROUGH (2,0) and (0,-4)) -->
+                <!-- Point 1 (0, -4) -> (160, 240). Point 2 (2, 0) -> (240, 140). -->
+                <!-- Slope m = 1.25 in SVG terms. Line: y - 140 = -1.25*(x - 240) -->
+                <line x1="112" y1="300" x2="280" y2="90" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" />
+                <text x="265" y="80" fill="#3b82f6" font-size="16" font-weight="black">L</text>
+
+                <!-- POINT MARKERS AND CALLOUTS -->
+                <circle cx="240" cy="140" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                <text x="245" y="130" fill="#ef4444" font-size="10" font-weight="bold">X-intercept (2, 0)</text>
+
+                <circle cx="160" cy="240" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
+                <text x="172" y="244" fill="#ef4444" font-size="10" font-weight="bold">Y-intercept (0, -4)</text>
+            </svg>`;
+        }
+
+        // GENERATE HIGH QUALITY CUSTOM SVG PIE CHART (Q40)
+        function renderFigure2SVG() {
+            return `
+            <svg viewBox="0 0 320 280" class="w-full max-w-sm h-auto bg-white rounded-2xl border border-slate-100 p-4 shadow-sm">
+                <g transform="translate(160, 130)">
+                    <!-- Avocado Segment (50% -> 180 deg) -->
+                    <!-- Starts at 0, ends at 180 -->
+                    <path d="M 0 0 L 0 -100 A 100 100 0 0 1 0 100 Z" fill="#22c55e" stroke="#ffffff" stroke-width="2" />
+                    <text x="35" y="5" fill="#ffffff" font-size="10" font-weight="black">AVOCADO (50%)</text>
+
+                    <!-- Papaya Segment (20% -> 72 deg) -->
+                    <!-- Starts at 180 (0, 100), ends at 252. cos(252)=-0.309, sin(252)=-0.951 -->
+                    <path d="M 0 0 L 0 100 A 100 100 0 0 1 -95.1 30.9 Z" fill="#f97316" stroke="#ffffff" stroke-width="2" />
+                    <text x="-75" y="65" fill="#ffffff" font-size="10" font-weight="black">PAPAYA (20%)</text>
+
+                    <!-- Red (e.g. Strawberry/Mango) (20% -> 72 deg) -->
+                    <!-- Starts at 252, ends at 324. cos(324)=0.809, sin(324)=-0.587 -->
+                    <path d="M 0 0 L -95.1 30.9 A 100 100 0 0 1 -58.7 -80.9 Z" fill="#ef4444" stroke="#ffffff" stroke-width="2" />
+                    <text x="-85" y="-20" fill="#ffffff" font-size="10" font-weight="black">RED (20%)</text>
+
+                    <!-- Orange / Other (10% -> 36 deg) -->
+                    <!-- Starts at 324, ends at 360 -->
+                    <path d="M 0 0 L -58.7 -80.9 A 100 100 0 0 1 0 -100 Z" fill="#eab308" stroke="#ffffff" stroke-width="2" />
+                    <text x="-25" y="-85" fill="#eab308" font-size="10" font-weight="black">OTHER (10%)</text>
+                </g>
+                <text x="160" y="260" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="black">FIGURE 2: FRUIT JUICE DISTRIBUTION</text>
+            </svg>`;
+        }
+
+        // TEXT TO SPEECH (TTS) NARRATOR SYSTEM
+        function speakText(text) {
+            if (narratorMuted) return;
+            window.speechSynthesis.cancel(); // Stop active speaking
+
+            // Text narrator helper
+            const cleanText = text
+                .replace(/⊆/g, 'is a subset of')
+                .replace(/∩/g, 'intersect')
+                .replace(/∈/g, 'belongs to')
+                .replace(/≠/g, 'is not equal to')
+                .replace(/Δ/g, 'triangle')
+                .replace(/≅/g, 'is congruent to')
+                .replace(/↔/g, 'corresponds to')
+                .replace(/²/g, 'squared')
+                .replace(/³/g, 'cubed')
+                .replace(/≤/g, 'is less than or equal to')
+                .replace(/≥/g, 'is greater than or equal to')
+                .replace(/π/g, 'pi')
+                .replace(/≈/g, 'is approximately equal to')
+                .replace(/°/g, 'degrees')
+                .replace(/×/g, 'by')
+                .replace(/√/g, 'square root of ');
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            
+            // Explicitly hunt for the best British English accent
+            const voices = window.speechSynthesis.getVoices();
+            const britishVoice = voices.find(v => v.lang.includes('en-GB') || v.name.includes('Great Britain') || v.name.includes('UK'));
+            
+            if (britishVoice) {
+                utterance.voice = britishVoice;
+            }
+            utterance.rate = 1.0;
+            utterance.pitch = 1.05; // Slightly high golden voice
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakActiveQuestion() {
+            const q = questionsDB[currentQuestionIdx];
+            // Read English parts
+            const readTarget = `Question ${q.id}. ${q.question.split('\n\n')[0]}`;
+            speakText(readTarget);
+        }
+
+        function toggleNarratorMute() {
+            narratorMuted = !narratorMuted;
+            const btnStatus = document.getElementById('narrator-status');
+            const icon = document.getElementById('narrator-icon');
+            const ping = document.getElementById('narrator-ping');
+
+            if (narratorMuted) {
+                window.speechSynthesis.cancel();
+                btnStatus.innerText = "British Narrator: OFF";
+                ping.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-slate-400";
+                icon.className = "w-4 h-4 text-slate-400";
+            } else {
+                btnStatus.innerText = "British Narrator: ON";
+                ping.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500";
+                icon.className = "w-4 h-4 text-amber-300";
+                speakText("Voice narrator restored.");
+            }
+        }
+
+        // COMPILE SCORE & TRANSITION TO REPORT CARD
+        function showFinalReview() {
+            clearInterval(timerInterval);
+            window.speechSynthesis.cancel();
+
+            // Calculate Metrics
+            let correctCount = 0;
+            const unanswered = [];
+
+            questionsDB.forEach((q, idx) => {
+                if (answers[idx] === q.correct) {
+                    correctCount++;
+                }
+                if (answers[idx] === null) {
+                    unanswered.push(q.id);
+                }
+            });
+
+            // Convert to percents
+            const percentage = Math.round((correctCount / 40) * 100);
+
+            // Hide/Show screens
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('screen-dashboard').classList.remove('hidden');
+
+            // Set Labels
+            document.getElementById('lbl-stud-name').innerText = studentInfo.name;
+            document.getElementById('lbl-stud-id').innerText = studentInfo.id;
+            document.getElementById('lbl-stud-date').innerText = new Date().toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            const passThreshold = 50; // 50% pass grade
+            const isPassed = percentage >= passThreshold;
+            const statusBadge = document.getElementById('lbl-stud-status');
+            if (isPassed) {
+                statusBadge.innerText = "PASS / አልፈዋል";
+                statusBadge.className = "px-2.5 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800";
+            } else {
+                statusBadge.innerText = "FAIL / አልደገሙም";
+                statusBadge.className = "px-2.5 py-1 text-xs font-bold rounded-full bg-red-100 text-red-800";
+            }
+
+            // Animate Circle Ring Progress
+            const circleProgress = document.getElementById('score-ring-progress');
+            const circumference = 2 * Math.PI * 64; // r=64 -> 402.12
+            const offset = circumference - (percentage / 100) * circumference;
+            circleProgress.style.strokeDashoffset = offset;
+
+            document.getElementById('txt-score-percentage').innerText = `${percentage}%`;
+            document.getElementById('txt-score-fraction').innerText = `${correctCount} / 40 Score`;
+
+            // Setup customized instructional analysis
+            let reviewFeedbackEn = "";
+            if (percentage >= 85) {
+                reviewFeedbackEn = "Exceptional performance! You have demonstrated masterly grasp of the Grade 8 regional mathematics curriculum.";
+            } else if (percentage >= 65) {
+                reviewFeedbackEn = "Good academic command. Some specific concepts in coordinate geometry or circle equations require slight reviews.";
+            } else {
+                reviewFeedbackEn = "Remedial action advised. We recommend sitting with an instructor to review basic rational number proofs and formulas.";
+            }
+            document.getElementById('narrator-instructional-feedback').innerText = reviewFeedbackEn;
+
+            // Render full detailed diagnostic breakdown
+            renderDiagnosticsBreakdown();
+
+            // Speak Summary Results
+            speakText(`Thank you ${studentInfo.name}. Your Grade 8 Mathematics regional assessment has been finalized. You scored ${correctCount} out of 40, which is ${percentage} percent.`);
+        }
+
+        // RENDER QUESTION BY QUESTION BREAKDOWN IN ACCORDIONS
+        function renderDiagnosticsBreakdown() {
+            const flow = document.getElementById('results-diagnostic-flow');
+            flow.innerHTML = '';
+
+            questionsDB.forEach((q, idx) => {
+                const isCorrect = answers[idx] === q.correct;
+                const line = document.createElement('div');
+                line.className = `p-4 border rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300 ${isCorrect ? 'bg-emerald-50/50 border-emerald-100' : 'bg-red-50/50 border-red-100'}`;
+
+                const leftCol = document.createElement('div');
+                leftCol.className = "space-y-1.5 flex-1";
+                
+                let selectedLabel = answers[idx] !== null ? q.options[answers[idx]] : 'Unanswered / ያልተመለሰ';
+                let correctLabel = q.options[q.correct];
+
+                leftCol.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-slate-800">Q${q.id}</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                            ${isCorrect ? 'Correct' : 'Incorrect'}
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-semibold line-clamp-2">${q.question.split('\n\n')[0]}</p>
+                    <div class="text-[11px] font-bold space-y-0.5">
+                        <p class="text-slate-600">Your selection: <span class="${isCorrect ? 'text-emerald-700' : 'text-red-700'}">${selectedLabel}</span></p>
+                        <p class="text-emerald-800">Correct selection: <span>${correctLabel}</span></p>
+                    </div>
+                `;
+
+                const rightCol = document.createElement('div');
+                rightCol.className = "flex items-center gap-2 self-start md:self-auto";
+                
+                const btnExp = document.createElement('button');
+                btnExp.innerText = "Listen Explanation / ማብራሪያውን ስማ";
+                btnExp.className = "px-3 py-1.5 bg-white border border-slate-200 hover:border-slate-300 rounded-lg text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all cursor-pointer";
+                btnExp.onclick = () => speakText(q.expEn);
+
+                rightCol.appendChild(btnExp);
+                line.appendChild(leftCol);
+                line.appendChild(rightCol);
+                flow.appendChild(line);
+            });
+        }
+
+        // COMPILE & INITIATE EMAIL DISPATCH (Targeting requested address: mesayferedegn2@gmail.com)
+        function dispatchScoreViaEmail() {
+            const targetEmail = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`Official Grade 8 Exam Result - ${studentInfo.name} [ID: ${studentInfo.id}]`);
+            
+            let score = 0;
+            questionsDB.forEach((q, idx) => {
+                if (answers[idx] === q.correct) score++;
+            });
+            const percent = Math.round((score / 40) * 100);
+
+            // Construct detailed email text report body
+            let bodyText = `ADDIS ABABA EDUCATION BUREAU - CERTIFIED STUDENT LEDGER\n`;
+            bodyText += `==========================================================\n\n`;
+            bodyText += `Student Full Name: ${studentInfo.name}\n`;
+            bodyText += `Student ID Number: ${studentInfo.id}\n`;
+            bodyText += `Assessment Scope : Grade 8 regional Model Exam (Mathematics)\n`;
+            bodyText += `Submission Date  : ${new Date().toLocaleString()}\n`;
+            bodyText += `----------------------------------------------------------\n`;
+            bodyText += `FINAL EXAM SCORE : ${score} / 40 Questions Correct\n`;
+            bodyText += `PERCENTAGE GRADE : ${percent}%\n`;
+            bodyText += `STATUS           : ${percent >= 50 ? 'PASS' : 'REMEDIAL OUTCOME'}\n\n`;
+            bodyText += `==========================================================\n`;
+            bodyText += `QUESTION-BY-QUESTION DIAGNOSTIC REPORT:\n`;
+            bodyText += `---------------------------------------`;
+
+            questionsDB.forEach((q, idx) => {
+                const status = (answers[idx] === q.correct) ? "CORRECT" : "INCORRECT / UNANSWERED";
+                bodyText += `\nQuestion ${q.id}: ${status}\n`;
+                bodyText += `  Selected: ${answers[idx] !== null ? q.options[answers[idx]] : 'None'}\n`;
+                bodyText += `  Correct : ${q.options[q.correct]}\n`;
+            });
+
+            bodyText += `\n==========================================================\n`;
+            bodyText += `Prepared and validated by Regional Testing Client Engine.\n`;
+
+            const encodedBody = encodeURIComponent(bodyText);
+            
+            // Build and trigger the Mailto hyper-dispatch
+            const mailtoUrl = `mailto:${targetEmail}?subject=${subject}&body=${encodedBody}`;
+            window.location.href = mailtoUrl;
+        }
+
+        // INITIALIZE ALL ASSETS ON MOUNT
+        window.onload = function() {
+            lucide.createIcons();
+            // Fetch voices dynamically
+            window.speechSynthesis.onvoiceschanged = () => {
+                // Pre-fetches system voices
+            };
+        };
+    </script>
+</body>
+</html>
